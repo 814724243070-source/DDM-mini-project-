@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Timetable Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input, select, button, textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      grid-column: span 2;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    td {
+      background-color: #f9f9f9;
+      min-width: 100px;
+      height: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Automatic Timetable Generator</h1>
+  <div class="container">
+    <form id="generatorForm">
+      <label for="days">Enter Days (comma separated):</label>
+      <input type="text" id="days" placeholder="Monday,Tuesday,Wednesday..." required>
+
+      <label for="times">Enter Time Slots (comma separated):</label>
+      <input type="text" id="times" placeholder="8:00-9:00,9:00-10:00..." required>
+
+      <label for="subjects">Enter Subjects (comma separated):</label>
+      <textarea id="subjects" rows="3" placeholder="Math,Science,English..." required></textarea>
+
+      <button type="submit">Generate Timetable</button>
+    </form>
+
+    <div id="timetableContainer"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('generatorForm');
+    const container = document.getElementById('timetableContainer');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const days = document.getElementById('days').value.split(',').map(d => d.trim());
+      const times = document.getElementById('times').value.split(',').map(t => t.trim());
+      const subjects = document.getElementById('subjects').value.split(',').map(s => s.trim());
+
+      if (!days.length || !times.length || !subjects.length) return;
+
+      // Clear previous table
+      container.innerHTML = "";
+
+      // Create table
+      const table = document.createElement('table');
+
+      // Header row
+      const thead = table.createTHead();
+      const headerRow = thead.insertRow();
+      headerRow.insertCell().textContent = "Day / Time";
+      times.forEach(time => {
+        const th = document.createElement('th');
+        th.textContent = time;
+        headerRow.appendChild(th);
+      });
+
+      // Body rows
+      const tbody = table.createTBody();
+      days.forEach(day => {
+        const row = tbody.insertRow();
+        const dayCell = row.insertCell();
+        dayCell.textContent = day;
+
+        times.forEach(() => {
+          const cell = row.insertCell();
+          // Randomly assign a subject from the list
+          const subject = subjects[Math.floor(Math.random() * subjects.length)];
+          cell.textContent = subject;
+        });
+      });
+
+      container.appendChild(table);
+    });
+  </script>
+
+</body>
+</html>
